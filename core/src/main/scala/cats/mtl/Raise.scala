@@ -130,7 +130,7 @@ object Raise extends RaiseInstances {
   def apply[F[_], E](implicit raise: Raise[F, E]): Raise[F, E] =
     raise
 
-  def raise[F[_], E, A](e: E)(implicit raise: Raise[F, _ >: E]): F[A] =
+  def raise[F[_], E, A](e: E)(implicit raise: Raise[F, ? >: E]): F[A] =
     raise.raise(e)
 
   def raiseF[F[_]]: raiseFPartiallyApplied[F] = new raiseFPartiallyApplied[F]()
